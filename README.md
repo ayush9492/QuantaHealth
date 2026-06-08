@@ -28,10 +28,10 @@ The hybrid did not provide meaningful uplift over the matched classical baseline
    Drug A name + Drug B name
         │
         ▼
-   PubChem REST API           ── SMILES strings
+   PubChem REST API           ─ SMILES strings
         │
         ▼
-   RDKit Morgan fingerprints  ── 1024-bit binary vector
+   RDKit Morgan fingerprints  ─ 1024-bit binary vector
         │
         ▼
    ┌──────────────────────────────────────────┐
