@@ -1,0 +1,52 @@
+# QuantaHealth configuration
+
+paths:
+  data_raw: data/raw
+  data_processed: data/processed
+  ddinter_url: "https://ddinter.scbdd.com/static/media/download/ddinter_downloads_code_A.csv"
+  pubchem_cache: data/raw/pubchem_cache.json
+  mlflow_tracking_uri: "sqlite:///mlflow.db"
+
+
+featurization:
+  fingerprint_radius: 2          # Morgan/ECFP4 = radius 2
+  fingerprint_bits: 1024
+  pca_components: 8              # must match quantum qubit count
+  random_state: 42
+
+split:
+  test_size: 0.15
+  val_size: 0.15
+  strategy: "drug_level"         # critical: prevents drug leakage between splits
+
+classical_model:
+  hidden_dims: [128, 64, 32]
+  dropout: 0.2
+  learning_rate: 0.001
+  batch_size: 256
+  epochs: 30
+  weight_decay: 0.0001
+
+quantum_model:
+  n_qubits: 8
+  n_layers: 3                    # variational circuit depth
+  device: "default.qubit"        # PennyLane simulator
+  classical_head_dims: [32, 16]
+  dropout: 0.2
+  learning_rate: 0.005
+  batch_size: 64                 # smaller — quantum forward pass is slow
+  epochs: 15
+  weight_decay: 0.0001
+
+severity_classes:
+  - Major
+  - Moderate
+  - Minor
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  default_model: "classical"     # safer default; switch to "hybrid" via header
+
+logging:
+  level: "INFO"
